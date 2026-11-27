@@ -360,8 +360,9 @@
     var ultimaLinha = doc.querySelector('.footer__bar-in');
     function fimDoRodape() {
       if (!banner || banner.hidden || !ultimaLinha) return;
-      var r = ultimaLinha.getBoundingClientRect(), q = banner.getBoundingClientRect();
-      banner.classList.toggle('no-fim', r.top < window.innerHeight && r.bottom > q.top);
+      var r = ultimaLinha.getBoundingClientRect(), alto = window.innerHeight;
+      var topo = alto - banner.offsetHeight - (parseFloat(getComputedStyle(banner).bottom) || 0);
+      banner.classList.toggle('no-fim', r.top < alto && r.bottom > topo);
     }
     function show() {
       if (!banner) return;
