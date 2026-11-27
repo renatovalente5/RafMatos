@@ -354,24 +354,26 @@
        Google entretanto. */
     var fachada = mapBox ? mapBox.innerHTML : '';
     function unloadMap() { if (mapBox && mapBox.querySelector('iframe')) mapBox.innerHTML = fachada; }
-    /* Enquanto o banner ocupa o fundo do ecra, assenta em cima da barra legal do
-       rodape — identificacao da empresa e Livro de Reclamacoes. Damos ao rodape
-       exactamente a altura do banner (medida, nao adivinhada: a 320px ele chega
-       aos 250px e um valor fixo ficava sempre curto ou exagerado). */
-    function medir() {
-      if (!banner || banner.hidden) return;
-      doc.documentElement.style.setProperty('--banner-h', banner.offsetHeight + 'px');
+    /* O banner sai de cena quando a ultima linha do rodape (identificacao da
+       empresa e Livro de Reclamacoes) chega ate ele, e volta ao subir: nunca a
+       tapa, e a pagina acaba no rodape, sem espaco vazio por baixo. */
+    var ultimaLinha = doc.querySelector('.footer__bar-in');
+    function fimDoRodape() {
+      if (!banner || banner.hidden || !ultimaLinha) return;
+      var r = ultimaLinha.getBoundingClientRect(), q = banner.getBoundingClientRect();
+      banner.classList.toggle('no-fim', r.top < window.innerHeight && r.bottom > q.top);
     }
     function show() {
       if (!banner) return;
-      banner.hidden = false; doc.body.classList.add('tem-banner'); medir();
+      banner.hidden = false; fimDoRodape();
     }
     function hide() {
       if (!banner) return;
-      banner.hidden = true; doc.body.classList.remove('tem-banner');
-      doc.documentElement.style.removeProperty('--banner-h');
+      banner.hidden = true;
     }
-    var rb; window.addEventListener('resize', function () { clearTimeout(rb); rb = setTimeout(medir, 150); }, { passive: true });
+    window.addEventListener('scroll', fimDoRodape, { passive: true });
+    window.addEventListener('resize', fimDoRodape);
+    if ('ResizeObserver' in window) new ResizeObserver(fimDoRodape).observe(doc.body);
     var cur = get();
     if (cur === 'accepted') loadMap();
     else if (cur !== 'rejected') show();

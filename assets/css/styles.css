@@ -646,11 +646,11 @@ nav.footer__col ul a{display:inline-flex;align-items:center;min-height:44px;min-
 /* ---------------- BANNER DE COOKIES ---------------- */
 .cookie{position:fixed;left:0;right:0;bottom:0;z-index:180;padding-inline:var(--gutter)}
 body.menu-open .cookie{display:none}
-/* Enquanto nao for respondido, o banner assenta em cima da barra legal do
-   rodape (identificacao, Livro de Reclamacoes). Damos ao rodape a altura do
-   banner — o main.js mede-a e escreve-a em --banner-h; o clamp e so o valor
-   de recurso enquanto o JS nao correr. */
-body.tem-banner .footer__bar{padding-bottom:calc(1.3rem + var(--banner-h, clamp(9rem,55vw,16rem)))}
+/* O banner sai de cena quando a ultima linha do rodape (identificacao,
+   Livro de Reclamacoes) chega ate ele, e volta ao subir (main.js): nunca a
+   tapa, e a pagina acaba no rodape, sem espaco vazio por baixo. */
+.cookie{transition:opacity .25s}
+.cookie.no-fim{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s .25s}
 .cookie__inner{max-width:var(--maxw);margin:0 auto 14px;background:#fff;color:var(--body);border:1px solid var(--line-2);border-left:4px solid var(--gold);border-radius:var(--radius);box-shadow:var(--shadow);padding:1rem 1.2rem;display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
 .cookie__inner p{font-size:.9rem;line-height:1.5;flex:1;min-width:240px}.cookie__inner strong{color:var(--ink)}.cookie__inner a{color:var(--blue);text-decoration:underline}
 .cookie__actions{display:flex;gap:.6rem;flex:none}
