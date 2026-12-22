@@ -3,6 +3,9 @@
    Header que encolhe · menu mobile full-screen · scrollspy · reveals ·
    consentimento de cookies + Google Maps
    ============================================================= */
+/* As visitas do site: a página e de onde se veio, sem cookies nem nada guardado no browser. Recarregar ou voltar atrás não é outra visita. */
+try { if (!navigator.webdriver) navigator.sendBeacon('/visita', JSON.stringify({ c: location.pathname, o: /^(reload|back_forward)$/.test((performance.getEntriesByType('navigation')[0] || {}).type) ? location.hostname : document.referrer ? new URL(document.referrer).hostname : '' })); } catch (e) { /* contar nunca estraga a página */ }
+
 (function () {
   'use strict';
   var doc = document;
