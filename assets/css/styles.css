@@ -637,6 +637,7 @@ nav.footer__col ul a{display:inline-flex;align-items:center;min-height:44px;min-
 .footer__contact .call-note{opacity:.7}
 .footer__bar{border-top:1px solid rgba(255,255,255,.12);padding-block:1.3rem;font-size:.83rem}
 .footer__bar-in{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;justify-content:space-between}
+.assinatura-rd{color:#8F9DB4;font-size:.83rem}
 .footer__legal{color:#8F9DB4}
 .footer__links{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;list-style:none;padding:0;margin:0}
 .footer__links a{color:#B9C7DA;display:inline-flex;align-items:center;min-height:44px}
@@ -682,7 +683,12 @@ body.menu-open .cookie{display:none}
 .legal a{overflow-wrap:anywhere}
 .legal ul{padding-left:1.25rem;list-style:disc;margin-bottom:.7rem}
 .legal a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
-.legal__foot{border-top:1px solid var(--line);padding:1.6rem 0;text-align:center;color:var(--muted);font-size:.85rem}
+.legal__foot{border-top:1px solid var(--line);padding-top:1.6rem;text-align:center;color:var(--muted);font-size:.85rem}
+/* a pagina de erro e curta: o rodape fica no fundo do ecra, e nao a meio */
+.curta{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.curta .legal{width:100%}
+.curta .legal__foot{margin-top:auto}
+.legal__foot .assinatura-rd{margin-top:1.6rem;color:var(--muted);font-size:.85rem}
 
 /* ---------------- REVEAL ---------------- */
 [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
@@ -701,3 +707,19 @@ body.menu-open .cookie{display:none}
 .legal .table-scroll{overflow-x:auto;margin-bottom:.9rem}
 .legal .destinatarios{border-collapse:collapse;width:100%;font-size:.9rem}
 .legal .destinatarios th,.legal .destinatarios td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+
+/* ——— assinatura-r-digital 1.2.0: vem de ~/Websites/_ferramentas/assinatura-r-digital; atualiza-se com o instalar.mjs de lá ——— */
+/* A cor e o tamanho das letras são os do «©» de cada site: dão-se em .assinatura-rd, na folha dele. O fundo é um véu por cima da cor do rodapé. */
+.assinatura-rd { display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); text-transform: none; white-space: nowrap; background: rgb(0 0 0 / .05); background: color-mix(in srgb, currentColor 9%, transparent); }
+.assinatura-rd--escuro { background: rgb(0 0 0 / .22); }
+.assinatura-rd--preto { background: rgb(255 255 255 / .08); }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao { display: inline-flex; align-items: baseline; column-gap: .5em; min-height: 48px; margin: 0; padding: 0 16px; color: inherit; font: inherit; line-height: 1.4; letter-spacing: inherit; text-decoration: none; }
+.assinatura-rd.assinatura-rd .assinatura-rd__logotipo { flex: none; width: 76.4px; height: 16px; margin: 15px 0 0; overflow: visible; color: inherit; }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao:focus-visible { outline-offset: -6px; }
+/* só no iPhone, posta pelo assinatura.js: a cor da faixa segue por trás da barra do Safari */
+.assinatura-rd { isolation: isolate; }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao { position: relative; z-index: 1; } /* as letras ficam por cima da tira */
+.assinatura-rd__tira { position: fixed; right: 0; bottom: 0; left: 0; height: 8px; visibility: hidden; pointer-events: none; }
+@media print { .assinatura-rd__tira { display: none; } }
+@media (hover: hover) { .assinatura-rd .assinatura-rd__ligacao:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; } }
+/* ——— fim da assinatura-r-digital ——— */
